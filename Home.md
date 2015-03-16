@@ -2,7 +2,7 @@
 
 #### [Features Walkthrough](Features-Walkthrough.md)
 A description of the elements of the demo that are visible
-without modifying the code.
+without modifying the code, with screenshots.
 
 #### [Simple Demo Extensions](Simple-Demo-Extensions.md)
 Images demonstrating examples of small modifications
