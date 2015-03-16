@@ -21,4 +21,4 @@
 ![View of the tube-shaped particle system without screen-space special effects](images/walkthrough/no_ssse.PNG)
 
 #### Ripple/Shockwave Effect
-![View of the tube-shaped particle system with a screen-space ripple effect](images/walkthrough/shockwave.png]
+![View of the tube-shaped particle system with a screen-space ripple effect](images/walkthrough/shockwave.png)
