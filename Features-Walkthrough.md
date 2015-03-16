@@ -1,4 +1,5 @@
 ## Initial View
+![Initial view of the demo scene at launch](images/walkthrough/initial_view.png)
 [[images/walkthrough/initial_view.png]]
 
 ## Demo Elements
