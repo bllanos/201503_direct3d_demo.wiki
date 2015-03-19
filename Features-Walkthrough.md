@@ -26,6 +26,41 @@ class instances to compile HLSL shader files that make use of textures.
 ### Warping Rectangular Meshes
 ![Line of quads, each with its own combination of lighting, texture, and debugging or normal vertex winding order](images/walkthrough/quads.PNG)
 
+The closest objects seen when the demo launches are a row of rectangles, although each rectangle is composed of a mesh of smaller rectangles, where each small rectangle is subdivided into two triangles. The lower right corner of each mesh is bending back and forth. Each mesh has a slightly different appearance. Specifically, they appear as follows, from left to right:
+
+1. Mesh coloured with a basic colour gradient, and not affected by lighting. One triangle out of every pair is culled due to an inverted vertex winding order, meaning that the mesh appears to be an array of coloured triangles and triangular holes. The colour gradient is actually a visualization of the texture mapping coordinates assigned to the mesh vertices, which range from `(0, 0, 0)` (top left corner of the mesh) to `(1, 1, 0)` (bottom right corner of the mesh).
+2. Same as (1), but all triangles are visible, so there are no holes.
+3. Same as (1), but the mesh is affected by lighting from a single point light source placed behind the camera. It is possible to see the Phong lighting effect in the screenshot, by comparing this mesh with the first mesh.
+4. Same as (3), but without holes.
+5. Same as (1), but a the mesh has been given a texture from an image file.
+6. Same as (5), but without holes.
+7. A mesh with both an image texture and Phong lighting from a single point light source behind the camera. Every second triangle in the mesh is culled. Take note of the specular reflection forming a bright curve on the mesh from the top left corner to the bottom right corner.
+8. Same as (7), but without holes. A specular reflection similar to that on (7) is visible on this mesh in the screenshot.
+
+Note that the meshes without holes do not have a back side (or, more precisely, their back faces are culled). As a result, the meshes are "invisible" when seen from the back.
+
+The row of meshes demonstrates two important aspects of the demo code. The first is the ability of the system to render objects in the same scene in different ways, in this case, with or without lighting. The second is the possibility of rendering objects which change shape over time.
+
+#### Implementation of Multiple Rendering Setups
+The capacity for each visible object to be rendered differently is enabled by the use of a "rendering manager". The `GeometryRendererManager` class initializes and stores several `IGeometryRenderer` objects, each of which encapsulates a rendering pipeline configuration. A pipeline configuration consists of a set of shader programs and constant buffers which allow the system to produce an image from a set of vertices.
+
+To draw an object, the program passes a `GeometryRendererManager` instance to the object being drawn. The object asks the `GeometryRendererManager` instance to draw it using the appropriate `IGeometryRenderer` instance. So, for example, objects unaffected by lighting are not being rendered by lighting-aware shaders with lighting turned off, but are rendered using shaders that are not even capable of lighting.
+
+#### Implementation of Linear Vertex Skinning
+Linear vertex skinning is a generalization of world transformations in which each vertex
+is associated with a weighted average of world transformations as opposed to a single world
+transformation. It allows for animating geometry such that the independent motion of model
+control points causes smooth warping and stretching of the adjacent surfaces. Moreover, as done
+in the project, it is possible to achieve this effect by only sending the updated transformations of
+control points to the graphics card each frame, rather than applying vertex skinning using the
+CPU and sending the positions of all vertices to the graphics card each frame.
+
+Linear vertex skinning is supported by all model classes in the project which inherit from
+`SkinnedColorGeometry`. `SkinnedColorGeometry` stores a list of control point transformations in
+structured buffers that it updates and binds to the pipeline each frame for use in the shader
+programs `shaderCode/skinnedColorVS_phongLight.hlsl` and
+`shaderCode/skinnedColorVS_noLight.hlsl`.
+
 ### Particle Effects
 ![Four particle effects: Conical burst, spherical burst, something like ball lightning, and a tube-shaped flow of particles](images/walkthrough/particle_effects.PNG)
 
