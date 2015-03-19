@@ -1,5 +1,7 @@
 ## Contents
 
+**Note:** I chose to include large images in the wiki pages which have screenshots in order to allow for close inspection of details. Pages will load slowly as a result.
+
 #### [[Features Walkthrough|Features-Walkthrough]]
 A description of the elements of the demo that are visible
 without modifying the code, with screenshots.
