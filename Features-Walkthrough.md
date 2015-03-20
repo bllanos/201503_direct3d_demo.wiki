@@ -8,7 +8,7 @@ This page presents the visible elements of the demo, and also summarizes their i
 ### Lit, Textured Spheres
 ![Array of spheres, all textured and lit with Phong lighting](images/walkthrough/spheres.PNG)
 
-As currently configured (`nColumns` and `nRows` in `configFiles\geometry\asteroid.txt`), each sphere is made up of 400 rectangular sections and 40 triangular sections (there are 20 triangles forming each of the north and south poles). A texture has been mapped to the vertices of the mesh, and is being lit by a single point source light using the [Phong reflection model](https://en.wikipedia.org/wiki/Phong_reflection_model)
+As currently configured (`nColumns` and `nRows` in `configFiles/geometry/asteroid.txt`), each sphere is made up of 400 rectangular sections and 40 triangular sections (there are 20 triangles forming each of the north and south poles). A texture has been mapped to the vertices of the mesh, and is being lit by a single point source light using the [Phong reflection model](https://en.wikipedia.org/wiki/Phong_reflection_model)
 
 #### Implementation of Textured Geometry
 Textured geometry was achieved through the coordination of two systems: The first is the abstract `Texture`
@@ -119,11 +119,28 @@ that tracks along a spline trajectory. It is the basis for the motion of the bal
 
 ### Screen-Space Special Effects
 
+Screen-space effects are image processing algorithms applied to the rendered scene (from a first rendering pass) before it is displayed on screen. Therefore, the final image is produced using two rendering passes. There are two screen-space special effects in the demo. When the project first launches, the motion blur effect is active. Pressing `o` will turn off all effects, and pressing it a second time will activate a ripple distortion effect, as described in the demo's README file.
+
 #### Motion Blur
 ![View of the tube-shaped particle system under the motion blur effect](images/walkthrough/motion_blur.PNG)
+
+##### Implementation
+To produce a motion blur effect, the program calculates the current
+frame during a second rendering pass as a weighted average of the past frame and the current
+frame obtained from the first rendering pass (refer to `shaderCode/ssse/ssseSmearPS.hlsl` for the details of the algorithm). Applying the effect involves three textures: the past frame, the first-pass
+render target, and the second-pass render target. The resource copying method of the Direct3D
+device context is used to update the past frame texture once the effect has been applied during
+the second rendering pass.
 
 #### Appearance with no active effects
 ![View of the tube-shaped particle system without screen-space special effects](images/walkthrough/no_ssse.PNG)
 
 #### Ripple/Shockwave Effect
 ![View of the tube-shaped particle system with a screen-space ripple effect](images/walkthrough/shockwave.PNG)
+
+The center of the ripple, which moves outwards over time, is located under the mouse cursor. Moving the mouse will move the ripple around the screen.
+
+##### Implementation
+The shockwave/ripple is a triangle-shaped piecewise linear function that maps an
+input distance (relative to the origin of the shockwave) to an output amount of scaling applied to
+texture sampling coordinates (see `shaderCode/ssse/ssseRipplePS.hlsl`).
