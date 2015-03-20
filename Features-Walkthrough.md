@@ -26,7 +26,7 @@ class instances to compile HLSL shader files that make use of textures.
 ### Warping Rectangular Meshes
 ![Line of quads, each with its own combination of lighting, texture, and debugging or normal vertex winding order](images/walkthrough/quads.PNG)
 
-The closest objects seen when the demo launches are a row of rectangles, although each rectangle is composed of a mesh of smaller rectangles, where each small rectangle is subdivided into two triangles. The lower right corner of each mesh is bending back and forth. Each mesh has a slightly different appearance. Specifically, they appear as follows, from left to right:
+The closest object seen when the demo launches is a row of rectangles, although each rectangle is composed of a mesh of smaller rectangles, where each small rectangle is subdivided into two triangles. The lower right corner of each mesh is bending back and forth. Each mesh has a slightly different appearance. Specifically, they appear as follows, from left to right:
 
 1. Mesh coloured with a basic colour gradient, and not affected by lighting. One triangle out of every pair is culled due to an inverted vertex winding order, meaning that the mesh appears to be an array of coloured triangles and triangular holes. The colour gradient is actually a visualization of the texture mapping coordinates assigned to the mesh vertices, which range from `(0, 0, 0)` (top left corner of the mesh) to `(1, 1, 0)` (bottom right corner of the mesh).
 2. Same as (1), but all triangles are visible, so there are no holes.
@@ -63,6 +63,59 @@ programs `shaderCode/skinnedColorVS_phongLight.hlsl` and
 
 ### Particle Effects
 ![Four particle effects: Conical burst, spherical burst, something like ball lightning, and a tube-shaped flow of particles](images/walkthrough/particle_effects.PNG)
+
+There are four different particle systems in the demo
+
+1. A continuous stream of particles along a curved path, specifically a [cubic Bezier spline](http://en.wikipedia.org/wiki/B%C3%A9zier_curve#Cubic_B.C3.A9zier_curves), between two points.
+2. An effect resembling ball lightning, which is a flurry of particles moving along a cubic Bezier spline between two points. While travelling along its path, the particle system fades in and out of existence due to changes in transparency.
+3. A conical blast of particles
+4. A spherical burst of particles, in which particles are arranged in a grid-like pattern that grows outwards and fades, looking somewhat like a firework explosion.
+
+#### Implementation of Particle Systems
+All particle effects make use of textured billboards (created by the geometry shader) for displaying
+individual particles.
+
+Particle systems are treated much the same way as other models, in that they also inherit
+from the `IGeometry` class, and are rendered using instances of classes derived from `IGeometryRenderer`.
+There is generally one class derived from `IGeometry` for each particle generation algorithm (i.e.
+the process which produces the initial state of a particle system). The vertex format defining a particle was made quite general, such that very different
+particle systems can be created by changing only the configuration data used by a particle
+generator. For instance, the ball lightning (2) and cone (3) effects are both created as instances
+of the same class, `RandomBurstCone`.
+Similarly, the shaders used to render particle systems (the HLSL files in the
+`shaderCode/particle` directory) allow for handling fairly generic particle behaviour consisting
+either of motion with respect to a spline, or linear motion outwards from a point. All particles are
+capable of rotation in the plane perpendicular to the view direction, and the direction of rotation
+is reversed depending on whether the particle is moving towards or away from the viewer.
+Lastly, particles fade out and are reborn once they have faded beyond their individual thresholds,
+although the spherical explosion (4) and conical explosion (3) particle systems are not rendered for long enough to
+allow for particle rebirth.
+
+#### Implementation of Cubic Bezier Splines
+
+The demo code allows for spline positions to be evaluated by both the CPU, using the
+`eval()` functions of the `Spline` class, and the GPU, using the control points of a spline stored in a
+structured buffer resource (see `shaderCode/particle/splineParticlesVS.hlsl`). CPU-side spline
+evaluation is used by the ball lightning particle effect to set the position and orientation of the
+particle system, whereas GPU-side spline evaluation is used to set the positions of the particles in
+the tubular/stream particle effect. In both cases, the first derivative of the spline was computed to provide
+orientation in addition to position, which is not readily apparent in the ball lightning effect, due
+to its erratic internal motion, but is more obvious in the stream effect, as it is used as a
+basis for the rotation of particles around the spline, in a plane perpendicular to the spline.
+The key classes involved in spline trajectories are as follows:
+
+- The `Transformable` classes provide position and orientation information for spline control
+points.
+- The `Knot` class hierarchy is responsible for converting location information from
+`Transformable` objects into spline control points and C1-continuous knots. Knots can be either
+static, in which case, their associated control points do not change, or dynamic, in which case
+their control points can be animated. The stream particle effect uses dynamic knots, which causes it
+to vibrate back and forth.
+- The `Spline` class hierarchy is responsible for ordering knots, outputting spline control points
+for GPU-side spline evaluation, and calculating spline positions and orientations when given
+spline parameter values for CPU-side spline evaluation.
+- The `HomingTransformable` class makes use of the `Spline` class to implement a transformation
+that tracks along a spline trajectory. It is the basis for the motion of the ball lightning particle system.
 
 ### Screen-Space Special Effects
 
