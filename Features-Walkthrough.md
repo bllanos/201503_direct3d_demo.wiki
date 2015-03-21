@@ -105,6 +105,7 @@ the tubular/stream particle effect. In both cases, the first derivative of the s
 an orientation in addition to a position. Orientational information is not readily apparent in the ball lightning effect, due
 to its erratic internal motion, but is more obvious in the stream effect, as it is used as an
 axis for the rotation of particles around the spline, in a plane perpendicular to the spline.
+
 The key classes involved in spline trajectories are as follows:
 
 - The `Transformable` classes provide position and orientation information for spline control
