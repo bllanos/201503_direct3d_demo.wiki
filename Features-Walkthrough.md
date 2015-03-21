@@ -26,7 +26,9 @@ class instances to compile HLSL shader files that make use of textures.
 ### Warping Rectangular Meshes
 ![Line of quads, each with its own combination of lighting, texture, and debugging or normal vertex winding order](images/walkthrough/quads.PNG)
 
-The closest object seen when the demo launches is a row of rectangles, although each rectangle is composed of a mesh of smaller rectangles, where each small rectangle is subdivided into two triangles. The lower right corner of each mesh is bending back and forth. Each mesh has a slightly different appearance. Specifically, they appear as follows, from left to right:
+The closest object seen when the demo launches is a row of rectangles, although each rectangle is composed of a mesh of smaller rectangles, where each small rectangle is subdivided into two triangles. The lower right corner of each mesh is bending back and forth.
+
+Each mesh has a slightly different appearance. Specifically, they appear as follows, from left to right:
 
 1. Mesh coloured with a basic colour gradient, and not affected by lighting. One triangle out of every pair is culled due to an inverted vertex winding order, meaning that the mesh appears to be an array of coloured triangles and triangular holes. The colour gradient is actually a visualization of the texture mapping coordinates assigned to the mesh vertices, which range from `(0, 0, 0)` (top left corner of the mesh) to `(1, 1, 0)` (bottom right corner of the mesh).
 2. Same as (1), but all triangles are visible, so there are no holes.
