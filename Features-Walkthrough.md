@@ -114,11 +114,11 @@ points.
 `Transformable` objects into spline control points and C1-continuous knots. Knots can be either
 static, in which case, their associated control points do not change, or dynamic, in which case
 their control points can be animated. The stream particle effect uses dynamic knots, which causes it
-to vibrate back and forth.
+to vibrate (subtly).
 - The `Spline` class hierarchy is responsible for ordering knots, outputting spline control points
 for GPU-side spline evaluation, and calculating spline positions and orientations when given
 spline parameter values for CPU-side spline evaluation.
-- The `HomingTransformable` class makes use of the `Spline` class to implement a transformation
+- The `HomingTransformable` class makes use of the `Spline` class to implement a world transformation
 that tracks along a spline trajectory. It is the basis for the motion of the ball lightning particle system.
 
 ### Screen-Space Special Effects
