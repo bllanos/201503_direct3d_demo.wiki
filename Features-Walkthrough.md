@@ -46,7 +46,7 @@ The row of meshes demonstrates two important aspects of the demo code:
 - Objects can be animated (change shape from frame to frame).
 
 #### Implementation of Multiple Rendering Setups
-The capacity for each visible object to be rendered differently is enabled by the use of a "rendering manager". The `GeometryRendererManager` class initializes and stores several `IGeometryRenderer` objects, each of which encapsulates a rendering pipeline configuration. A pipeline configuration consists of a set of shader programs and constant buffers which allow the system to produce an image from a set of vertices.
+A "rendering manager" allows individual objects to be rendered differently from each other. Specifically, the `GeometryRendererManager` class initializes and stores several `IGeometryRenderer` objects, each of which encapsulates a rendering pipeline configuration. A pipeline configuration consists of a set of shader programs and constant buffers which allow the system to produce an image from a set of vertices.
 
 To draw an object, the program passes a `GeometryRendererManager` instance to the object being drawn. The object asks the `GeometryRendererManager` instance to draw it using the appropriate `IGeometryRenderer` instance. So, for example, objects unaffected by lighting are not being rendered by lighting-aware shaders with lighting turned off, but are rendered using shaders that are not even capable of lighting.
 
