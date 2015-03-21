@@ -10,10 +10,29 @@ Preventing specific objects from displaying is relatively simple:
 ### Another view of the conical and spherical particle systems
 ![Another view of the conical burst and spherical burst particle systems](images/mods/jet_with_explosions.PNG)
 
+This is just a less-cluttered image created by moving the camera around so that the spheres and rectangular meshes are not visible.
+
 ### Variations on the tubular particle system
+
+#### Simpler, closed loop
 ![Tubular particle system formed into a figure-8](images/mods/spline_figure8_with_fireworks.PNG)
+
+#### Complicated, closed loop
 ![A more complicated loop formed by the tubular particle system](images/mods/spline_complex_particle_loop.PNG)
 
+The path of the particles in the stream can be altered by modifying the parameters in the section called "Detailed laser particle system external configuration" of `configFiles/GameState.txt`. It would take a while to explain what each parameter does, unfortunately, but it is possible to find some documentation in the code.
+The actual endpoints of the path are hardcoded on Lines 1039 and 1045 of `engine/cpp/GameStateWithParticles.cpp`.
+
+The motion and appearance of the particles is configured in `configFiles/geometry/laser.txt`. Many of the parameters in the "UniformRandomSplineModel geometry configuration" section loosely correspond to the documentation starting on Line 80 of `engine/header/geometry/vertexTypes.h`.
+
 ### Larger arrays of sphere models
+
+#### More spheres
 ![A large lattice of lit, textured sphere models](images/mods/textured_sphere_array.PNG)
+
+To change the dimensions of the grid of spheres, modify the parameters in the "Asteroids external configuration" of `configFiles/GameState.txt`.
+
+#### Spheres without a texture image
 ![A large lattice of lit, but untextured sphere models](images/mods/untextured_sphere_array.PNG)
+
+In this screenshot, the texture coordinates of the sphere meshes are being displayed as colours, rather than being used to lookup colours from a texture (loaded from an image file, for instance). Texturing can be turned off by setting `renderAlbedoTexture` to `false` in `configFiles/geometry/asteroid.txt`.
