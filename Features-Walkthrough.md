@@ -70,10 +70,10 @@ programs `shaderCode/skinnedColorVS_phongLight.hlsl` and
 
 There are four different particle systems in the demo
 
-1. A continuous stream of particles along a curved path, specifically a [cubic Bezier spline](http://en.wikipedia.org/wiki/B%C3%A9zier_curve#Cubic_B.C3.A9zier_curves), between two points.
-2. An effect resembling ball lightning, which is a flurry of particles moving along a cubic Bezier spline between two points. While travelling along its path, the particle system fades in and out of existence due to changes in transparency.
-3. A conical blast of particles
-4. A spherical burst of particles, in which particles are arranged in a grid-like pattern that grows outwards and fades, looking somewhat like a firework explosion.
+1. A continuous stream of particles along a curved path, specifically a [cubic Bezier spline](http://en.wikipedia.org/wiki/B%C3%A9zier_curve#Cubic_B.C3.A9zier_curves), between two points. (Reddish-white curve in the top-right corner of the screenshot)
+2. An effect resembling ball lightning, which is a flurry of particles moving along a cubic Bezier spline between two points. While travelling along its path, the particle system fades in and out of existence due to changes in transparency. (Green circular smudge just to the left of the first particle system's left endpoint)
+3. A conical blast of particles (Purple cone near the center of the screenshot)
+4. A spherical burst of particles, in which particles are arranged in a grid-like pattern that grows outwards and fades, looking somewhat like a firework explosion. (White bursts in the lower-left corner and on the right side of the screenshot)
 
 #### Implementation of Particle Systems
 All particle effects make use of textured billboards (created by the geometry shader) for displaying
