@@ -41,7 +41,9 @@ Each mesh has a slightly different appearance. Specifically, they appear as foll
 
 Note that the meshes without holes do not have a back side (or, more precisely, their back faces are culled). As a result, the meshes are "invisible" when seen from the back.
 
-The row of meshes demonstrates two important aspects of the demo code. The first is the ability of the system to render objects in the same scene in different ways, in this case, with or without lighting. The second is the possibility of rendering objects which change shape over time.
+The row of meshes demonstrates two important aspects of the demo code:
+- The system can render objects in the same scene in different ways, in this case, with or without lighting
+- Objects can be animated (change shape from frame to frame).
 
 #### Implementation of Multiple Rendering Setups
 The capacity for each visible object to be rendered differently is enabled by the use of a "rendering manager". The `GeometryRendererManager` class initializes and stores several `IGeometryRenderer` objects, each of which encapsulates a rendering pipeline configuration. A pipeline configuration consists of a set of shader programs and constant buffers which allow the system to produce an image from a set of vertices.
