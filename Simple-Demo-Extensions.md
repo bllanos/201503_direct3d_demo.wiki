@@ -4,10 +4,10 @@ Preventing specific objects from displaying is relatively simple:
 - The display of all particle effects can be turned off by setting the `demoMode` parameter on Line 104 of `configFiles/GameState.txt` to `false`.
   - Individual particle effects can be turned off by setting `nExplosions` in `configFiles/GameState.txt`
     or `GAMESTATEWITHPARTICLES_DEMO_NJETS`, `GAMESTATEWITHPARTICLES_DEMO_NLASERS` or `GAMESTATEWITHPARTICLES_DEMO_NBALLS` in `engine/header/GameStateWithParticles.h` to zero.
-- The sphere and rectangle models can be made invisible by setting their transparency values to zero (`transparencyMultiplier` parameters in the `configFiles/geometry/asteroid.txt` and `configFiles/geometry/quad/quad[0-7].txt` files, respectively). Stopping them from being constructed altogether will require modifying the C++ code. Transparency does not behave very intuitively, however, as:
+- The sphere and rectangle models can be made invisible by setting their transparency values to zero (the `transparencyMultiplier` parameters in the `configFiles/geometry/asteroid.txt` and `configFiles/geometry/quad/quad[0-7].txt` files, respectively). Stopping them from being constructed altogether will require modifying the C++ code. Transparency does not behave very intuitively, however, as:
   - A transparent object drawn before an object which is behind it will appear opaque. This is a well-known quirk of the z-buffer algorithm.
   - Transparent objects will appear black when screen-space special effects are active, because
-    the background colour of the first rendering pass is black, whereas the background colour of the second rendering pass is not quite black, as configured in `configFiles/ssse/ripple.txt` and `configFiles/ssse/smear.txt` (the `backgroundColor` parameter).
+    the background colour of the first rendering pass is black, whereas the background colour of the second rendering pass is not quite black, as configured in `configFiles/ssse/ripple.txt` and `configFiles/ssse/smear.txt` (specifically the `backgroundColor` parameter).
 
 ### Another view of the conical and spherical particle systems
 ![Another view of the conical burst and spherical burst particle systems](images/mods/jet_with_explosions.PNG)
