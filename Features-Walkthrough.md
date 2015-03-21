@@ -146,6 +146,8 @@ the second rendering pass.
 
 The center of the ripple, which moves outwards over time, is located under the mouse cursor. Moving the mouse will move the ripple around the screen.
 
+In the above screenshot, the center of the ripple coincides with the bright spot in the flow of particles in the upper-left. The distortion effect makes particles in the flow appear compressed in the area of increasing distortion, and elongated in the area of decreasing distortion.
+
 ##### Implementation
 The shockwave/ripple is a triangle-shaped piecewise linear function that maps an
 input distance (relative to the origin of the shockwave) to an output amount of scaling applied to
