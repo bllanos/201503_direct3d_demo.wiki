@@ -102,9 +102,9 @@ structured buffer resource (see `shaderCode/particle/splineParticlesVS.hlsl`). C
 evaluation is used by the ball lightning particle effect to set the position and orientation of the
 particle system, whereas GPU-side spline evaluation is used to set the positions of the particles in
 the tubular/stream particle effect. In both cases, the first derivative of the spline was computed to provide
-orientation in addition to position, which is not readily apparent in the ball lightning effect, due
-to its erratic internal motion, but is more obvious in the stream effect, as it is used as a
-basis for the rotation of particles around the spline, in a plane perpendicular to the spline.
+an orientation in addition to a position. Orientational information is not readily apparent in the ball lightning effect, due
+to its erratic internal motion, but is more obvious in the stream effect, as it is used as an
+axis for the rotation of particles around the spline, in a plane perpendicular to the spline.
 The key classes involved in spline trajectories are as follows:
 
 - The `Transformable` classes provide position and orientation information for spline control
