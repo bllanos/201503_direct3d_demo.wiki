@@ -3,7 +3,7 @@ This demo is intended to showcase my (Bernard Llanos) contributions to the code.
 #### Features authored by Brandon Keyes
 - Keyboard and mouse input handling
 - Quaternion-based user-controlled camera
-- Hierarchical transformation functionality with
+- Hierarchical world transformations with
 quaternion orientation (the `Transformable` class)
 
 #### Features created during the course COMP2501A (Winter 2014)
