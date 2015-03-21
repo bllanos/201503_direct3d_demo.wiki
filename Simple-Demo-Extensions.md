@@ -32,7 +32,7 @@ The motion and appearance of the particles is configured in `configFiles/geometr
 #### More spheres
 ![A large lattice of lit, textured sphere models](images/mods/textured_sphere_array.PNG)
 
-To change the dimensions of the grid of spheres, modify the parameters in the "Asteroids external configuration" of `configFiles/GameState.txt`.
+To change the dimensions of the grid of spheres, modify the parameters in the "Asteroids external configuration" section of `configFiles/GameState.txt`.
 
 #### Spheres without a texture image
 ![A large lattice of lit, but untextured sphere models](images/mods/untextured_sphere_array.PNG)
