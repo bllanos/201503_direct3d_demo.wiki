@@ -1,4 +1,4 @@
-This demo is intended to showcase my (Bernard Llanos) contributions to the code. As such, I removed many features which had been created by my project partners. The following is a list of acknowledgements for the elements of the demo of which I was not the primary author:
+This demo is intended to showcase my (Bernard Llanos) contributions to the code. As such, I removed many features which had been created by my project partners. The following is a list of acknowledgements for the elements of the demo which I did not write:
 
 #### Features authored by Brandon Keyes
 - Keyboard and mouse input handling
