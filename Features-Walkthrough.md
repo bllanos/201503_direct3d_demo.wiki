@@ -73,7 +73,7 @@ There are four different particle systems in the demo
 1. A continuous stream of particles along a curved path, specifically a [cubic Bezier spline](http://en.wikipedia.org/wiki/B%C3%A9zier_curve#Cubic_B.C3.A9zier_curves), between two points. (Reddish-white curve in the top-right corner of the screenshot)
 2. An effect resembling ball lightning, which is a flurry of particles moving along a cubic Bezier spline between two points. While travelling along its path, the particle system fades in and out of existence due to changes in transparency. (Green circular smudge just to the left of the first particle system's left endpoint)
 3. A conical blast of particles (Purple cone near the center of the screenshot)
-4. A spherical burst of particles, in which particles are arranged in a grid-like pattern that grows outwards and fades, looking somewhat like a firework explosion. (White bursts in the lower-left corner and on the right side of the screenshot)
+4. A spherical burst of particles, in which particles are arranged in a grid-like pattern that grows outwards and fades, looking somewhat like a firework explosion. (White bursts in the lower-left corner and on the right half of the screenshot)
 
 #### Implementation of Particle Systems
 All particle effects make use of textured billboards (created by the geometry shader) for displaying
@@ -88,12 +88,11 @@ generator. For instance, the ball lightning (2) and cone (3) effects are both cr
 of the same class, `RandomBurstCone`.
 Similarly, the shaders used to render particle systems (the HLSL files in the
 `shaderCode/particle` directory) allow for handling fairly generic particle behaviour consisting
-either of motion with respect to a spline, or linear motion outwards from a point. All particles are
+either of motion with respect to a spline, or linear motion starting from a point. All particles are
 capable of rotation in the plane perpendicular to the view direction, and the direction of rotation
 is reversed depending on whether the particle is moving towards or away from the viewer.
 Lastly, particles fade out and are reborn once they have faded beyond their individual thresholds,
-although the spherical explosion (4) and conical explosion (3) particle systems are not rendered for long enough to
-allow for particle rebirth.
+although the spherical explosion (4) and conical explosion (3) particle systems are not rendered for long enough to allow for particle rebirth.
 
 #### Implementation of Cubic Bezier Splines
 
