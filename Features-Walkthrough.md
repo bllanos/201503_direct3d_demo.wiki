@@ -1,12 +1,14 @@
 This page presents the visible elements of the demo, and also summarizes their implementation.
 
 ## Initial View
-![Initial view of the demo scene at launch](images/walkthrough/initial_view.PNG)
+![Initial view of the demo scene at launch](images/walkthrough/640x350_initial_view.PNG)
+[Full-size image](images/walkthrough/initial_view.PNG)
 
 ## Demo Elements
 
 ### Lit, Textured Spheres
-![Array of spheres, all textured and lit with Phong lighting](images/walkthrough/spheres.PNG)
+![Array of spheres, all textured and lit with Phong lighting](images/walkthrough/640x350_spheres.PNG)
+[Full-size image](images/walkthrough/spheres.PNG)
 
 As currently configured (`nColumns` and `nRows` in `configFiles/geometry/asteroid.txt`), each sphere is made up of 400 rectangular sections and 40 triangular sections (there are 20 triangles forming each of the north and south poles). A texture has been mapped to the vertices of the mesh, and is being lit by a single point source light using the [Phong reflection model](https://en.wikipedia.org/wiki/Phong_reflection_model)
 
@@ -24,7 +26,8 @@ configuration data. Therefore, creating texture-aware shaders is a matter of con
 class instances to compile HLSL shader files that make use of textures.
 
 ### Warping Rectangular Meshes
-![Line of quads, each with its own combination of lighting, texture, and debugging or normal vertex winding order](images/walkthrough/quads.PNG)
+![Line of quads, each with its own combination of lighting, texture, and debugging or normal vertex winding order](images/walkthrough/640x350_quads.PNG)
+[Full-size image](images/walkthrough/quads.PNG)
 
 The closest object seen when the demo launches is a row of rectangles, although each rectangle is composed of a mesh of smaller rectangles, where each small rectangle is subdivided into two triangles. The lower right corner of each mesh is bending back and forth.
 
@@ -66,7 +69,8 @@ programs `shaderCode/skinnedColorVS_phongLight.hlsl` and
 `shaderCode/skinnedColorVS_noLight.hlsl`.
 
 ### Particle Effects
-![Four particle effects: Conical burst, spherical burst, something like ball lightning, and a tube-shaped flow of particles](images/walkthrough/particle_effects.PNG)
+![Four particle effects: Conical burst, spherical burst, something like ball lightning, and a tube-shaped flow of particles](images/walkthrough/640x350_particle_effects.PNG)
+[Full-size image](images/walkthrough/particle_effects.PNG)
 
 There are four different particle systems in the demo
 
@@ -128,7 +132,8 @@ Screen-space effects are image processing algorithms applied to the rendered sce
 There are two screen-space special effects in the demo. When the project first launches, the motion blur effect is active. Pressing `o` will turn off all effects, and pressing it a second time will activate a ripple distortion effect, as described in the demo's README file.
 
 #### Motion Blur
-![View of the tube-shaped particle system under the motion blur effect](images/walkthrough/motion_blur.PNG)
+![View of the tube-shaped particle system under the motion blur effect](images/walkthrough/640x350_motion_blur.PNG)
+[Full-size image](images/walkthrough/motion_blur.PNG)
 
 ##### Implementation
 To produce a motion blur effect, the program sets the current
@@ -139,10 +144,12 @@ device context is used to update the past frame texture once the effect has been
 the second rendering pass.
 
 #### Appearance with no active effects
-![View of the tube-shaped particle system without screen-space special effects](images/walkthrough/no_ssse.PNG)
+![View of the tube-shaped particle system without screen-space special effects](images/walkthrough/640x350_no_ssse.PNG)
+[Full-size image](images/walkthrough/no_ssse.PNG)
 
 #### Ripple/Shockwave Effect
-![View of the tube-shaped particle system with a screen-space ripple effect](images/walkthrough/shockwave.PNG)
+![View of the tube-shaped particle system with a screen-space ripple effect](images/walkthrough/640x350_shockwave.PNG)
+[Full-size image](images/walkthrough/shockwave.PNG)
 
 The center of the ripple, which moves outwards over time, is located under the mouse cursor. Moving the mouse will move the ripple around the screen.
 
